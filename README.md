@@ -113,6 +113,15 @@ The iOS app can also fall back to it: with *Settings › WiFi fallback* turned o
 
 The trade-offs of the web UI are the reason the app exists: the phone loses its internet while on the hotspot, iOS may nag about "no internet connection", and the connection drops when the screen locks.
 
+### RF Channel Configuration
+
+The RF24 modules default to channel 76 (2.476 GHz) but can be configured to use any channel from 0-125 (2.400-2.525 GHz). To avoid interference with WiFi networks, both TX and RX are configured to use channel 100 (2.500 GHz) by default, which is above the UK/EU WiFi upper limit of 2.472 GHz.
+
+**TX Configuration:** Edit the `RF_CHANNEL` constant in `TX/src/main.cpp`
+**RX Configuration:** Set `channel = 100` in the `[radio]` section of `config.ini`
+
+Both devices must use the same channel for communication.
+
 ## Receiver
 
 The receiver (RX) consists of an ESP8266-based Wemos D1-mini clone board, plus a RF24 module, mounted on a PCB.
